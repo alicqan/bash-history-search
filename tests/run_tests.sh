@@ -52,6 +52,11 @@ check "dedupe count" "$(printf '%s\n' "$deduped" | wc -l | tr -d ' ')" "3"
 stamped=$("$ROOT/bash_history_search.sh" --file "$tmp/history" --query hello --timestamps)
 check "timestamped row contains command" "$(printf '%s\n' "$stamped" | grep -c 'echo hello')" "1"
 
+empty="$tmp/empty-history"
+: > "$empty"
+empty_out=$("$ROOT/bash_history_search.sh" --file "$empty" --limit 3)
+check "empty history prints nothing" "$empty_out" ""
+
 if ((failures > 0)); then
   printf '%d test(s) failed\n' "$failures"
   exit 1
